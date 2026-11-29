@@ -30,6 +30,10 @@ Packaging creates `artifacts/slipway-submission.zip`, including `.git` while exc
 - Repair board with labor, parts, priority, assignee, and due date.
 - Fuel tickets and invoices with selective tax, partial payments, balances, and aging.
 - Derived reports, persistent audit events, responsive layouts, and accessible dialogs.
+- A multi-dock occupancy timeline, seasonal contract validation, yard movement scheduling, and vessel-document expiry review.
+- Utility meter ledgers, access credentials, repair estimate revisions, labor controls, technician conflicts, parts inventory, purchasing, and reorder suggestions.
+- Fuel tank reconciliation, delivery validation, configurable price composition, POS totals, invoice aging, credits, and refund safeguards.
+- Safety incidents, inspection controls, staff shifts, local role-policy previews, CSV dry runs, checksummed backup previews, and task-based onboarding.
 
 ## Architecture
 
@@ -59,13 +63,22 @@ If you are developing a production application, we recommend enabling type-aware
 ```json
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc"
+  ],
   "options": {
     "typeAware": true
   },
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ]
   }
 }
 ```

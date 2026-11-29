@@ -12,6 +12,10 @@ The UI is a single React tree under `BrowserRouter`. `StoreProvider` owns the cu
 
 `src/domain.ts` contains TypeScript entities and pure rules. Examples include berth fit, date overlap, invoice totals, status derivation, occupancy, and reservation validation. Pure functions make edge cases testable without mounting React.
 
+`src/advanced.ts` extends that foundation across seasonal contracts, yard equipment, vessel documents, dynamic rates, waitlist scoring, utilities, credentials, repair estimates, labor, technicians, inventory, purchasing, fuel reconciliation, POS, credits, refunds, safety, staffing, notifications, reports, CSV, revisions, roles, and backup integrity. It deliberately remains framework-independent.
+
+`src/workflow.ts` owns cross-entity application behavior: guarded state transitions, an optimistic-concurrency repository, occupancy matrices, conflict suggestions, aging and KPI aggregation, typed import dry runs, notification scheduling, report projection, undo windows, and invoice-posting checks.
+
 ### Repository and application services
 
 `src/store.tsx` provides the in-process repository. Initialization parses persisted JSON defensively and merges it over a complete fictional seed. Persistence is isolated in an effect. Named commands validate input, generate IDs, update related entities, and produce audit events.
@@ -26,6 +30,8 @@ Feature pages are grouped by operational concern:
 - `ReservationPages` — stays and waitlist.
 - `ServicePages` — work orders and fuel.
 - `AdminPages` — invoices, payments, reports, settings, and audit.
+- `AdvancedOperationsPage` — twelve focused operational workspaces with interactive validation and scenario tools.
+- `HelpPage` — task-based onboarding, keyboard reference, glossary, and explicit product boundaries.
 
 `ui.tsx` owns repeated accessibility and visual patterns: labeled fields, statuses, notices, loading skeletons, empty states, metrics, and keyboard-dismissable dialogs.
 
