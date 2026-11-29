@@ -6,26 +6,21 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import {
-  BillingPage,
-  ReportsPage,
-  SettingsPage,
-} from "./pages/AdminPages";
+import { BillingPage, ReportsPage, SettingsPage } from "./pages/AdminPages";
 import {
   CustomersPage,
   DashboardPage,
   SlipsPage,
 } from "./pages/OperationsPages";
-import {
-  ReservationsPage,
-  WaitlistPage,
-} from "./pages/ReservationPages";
-import {
-  FuelPage,
-  ServicePage,
-} from "./pages/ServicePages";
+import { ReservationsPage, WaitlistPage } from "./pages/ReservationPages";
+import { FuelPage, ServicePage } from "./pages/ServicePages";
 import { AdvancedOperationsPage } from "./pages/AdvancedOperationsPage";
+import { ComplianceInsurancePage } from "./pages/ComplianceInsurancePage";
+import { DockReadinessPage } from "./pages/DockReadinessPage";
+import { GuestPortalPage } from "./pages/GuestPortalPage";
 import { HelpPage } from "./pages/HelpPage";
+import { StaffPurchasingPage } from "./pages/StaffPurchasingPage";
+import { YardUtilityPage } from "./pages/YardUtilityPage";
 import { useStore } from "./store";
 import "./design.css";
 
@@ -35,8 +30,7 @@ const navigation = [
     links: [
       {
         to: "/",
-        label:
-          "Dashboard",
+        label: "Dashboard",
         icon: "⌂",
       },
       {
@@ -46,50 +40,57 @@ const navigation = [
       },
       {
         to: "/customers",
-        label:
-          "Boats & customers",
+        label: "Boats & customers",
         icon: "◉",
       },
       {
         to: "/reservations",
-        label:
-          "Reservations",
+        label: "Reservations",
         icon: "▣",
       },
       {
         to: "/waitlist",
-        label:
-          "Waitlist",
+        label: "Waitlist",
         icon: "≋",
       },
       {
         to: "/operations",
-        label:
-          "Operations control",
+        label: "Operations control",
         icon: "⌘",
+      },
+      {
+        to: "/yard-utilities",
+        label: "Yard & utilities",
+        icon: "▥",
+      },
+      {
+        to: "/dock-readiness",
+        label: "Dock readiness",
+        icon: "⚑",
+      },
+      {
+        to: "/guest-portal",
+        label: "Guest portal",
+        icon: "◎",
       },
     ],
   },
   {
-    section:
-      "Service & sales",
+    section: "Service & sales",
     links: [
       {
         to: "/service",
-        label:
-          "Work orders",
+        label: "Work orders",
         icon: "◇",
       },
       {
         to: "/fuel",
-        label:
-          "Fuel sales",
+        label: "Fuel sales",
         icon: "◒",
       },
       {
         to: "/billing",
-        label:
-          "Invoices",
+        label: "Invoices",
         icon: "＄",
       },
     ],
@@ -104,14 +105,22 @@ const navigation = [
       },
       {
         to: "/settings",
-        label:
-          "Settings & audit",
+        label: "Settings & audit",
         icon: "⚙",
       },
       {
+        to: "/compliance",
+        label: "Compliance",
+        icon: "✓",
+      },
+      {
+        to: "/team-purchasing",
+        label: "Team & purchasing",
+        icon: "⇄",
+      },
+      {
         to: "/help",
-        label:
-          "Help & onboarding",
+        label: "Help & onboarding",
         icon: "?",
       },
     ],
@@ -119,145 +128,66 @@ const navigation = [
 ];
 
 export default function Shell() {
-  const {
-    data,
-    error,
-    clearError,
-  } = useStore();
-  const [
-    menuOpen,
-    setMenuOpen,
-  ] = useState(false);
-  const location =
-    useLocation();
-  const active =
-    navigation
-      .flatMap(
-        (group) =>
-          group.links,
-      )
-      .find(
-        (link) =>
-          link.to ===
-          location.pathname,
-      );
+  const { data, error, clearError } = useStore();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const active = navigation
+    .flatMap((group) => group.links)
+    .find((link) => link.to === location.pathname);
   return (
     <div className="app-shell">
-      <a
-        className="skip-link"
-        href="#main"
-      >
-        Skip to main
-        content
+      <a className="skip-link" href="#main">
+        Skip to main content
       </a>
-      <aside
-        className={`sidebar ${menuOpen ? "sidebar--open" : ""}`}
-      >
+      <aside className={`sidebar ${menuOpen ? "sidebar--open" : ""}`}>
         <div className="brand">
-          <div
-            className="brand__mark"
-            aria-hidden="true"
-          >
-            <span>
-              ≈
-            </span>
+          <div className="brand__mark" aria-hidden="true">
+            <span>≈</span>
           </div>
           <div>
-            <strong>
-              Slipway
-            </strong>
-            <small>
-              Marina
-              operations
-            </small>
+            <strong>Slipway</strong>
+            <small>Marina operations</small>
           </div>
           <button
             className="sidebar__close"
-            onClick={() =>
-              setMenuOpen(
-                false,
-              )
-            }
+            onClick={() => setMenuOpen(false)}
             aria-label="Close navigation"
           >
             ×
           </button>
         </div>
         <nav aria-label="Primary navigation">
-          {navigation.map(
-            (group) => (
-              <div
-                className="nav-group"
-                key={
-                  group.section
-                }
-              >
-                <span className="nav-group__label">
-                  {
-                    group.section
-                  }
-                </span>
-                {group.links.map(
-                  (
-                    link,
-                  ) => (
-                    <NavLink
-                      key={
-                        link.to
-                      }
-                      to={
-                        link.to
-                      }
-                      end={
-                        link.to ===
-                        "/"
-                      }
-                      onClick={() =>
-                        setMenuOpen(
-                          false,
-                        )
-                      }
-                    >
-                      <span
-                        className="nav-icon"
-                        aria-hidden="true"
-                      >
-                        {
-                          link.icon
-                        }
-                      </span>
-                      {
-                        link.label
-                      }
-                    </NavLink>
-                  ),
-                )}
-              </div>
-            ),
-          )}
+          {navigation.map((group) => (
+            <div className="nav-group" key={group.section}>
+              <span className="nav-group__label">{group.section}</span>
+              {group.links.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === "/"}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span className="nav-icon" aria-hidden="true">
+                    {link.icon}
+                  </span>
+                  {link.label}
+                </NavLink>
+              ))}
+            </div>
+          ))}
         </nav>
         <div className="sidebar__footer">
           <span className="online-dot" />
           <div>
-            <strong>
-              Local demo
-            </strong>
-            <small>
-              Saved in
-              this
-              browser
-            </small>
+            <strong>Local demo</strong>
+            <small>Saved in this browser</small>
           </div>
         </div>
       </aside>
       {menuOpen && (
         <button
           className="sidebar-scrim"
-          onClick={() =>
-            setMenuOpen(
-              false,
-            )
-          }
+          onClick={() => setMenuOpen(false)}
           aria-label="Close navigation"
         />
       )}
@@ -265,156 +195,59 @@ export default function Shell() {
         <header className="topbar">
           <button
             className="menu-button"
-            onClick={() =>
-              setMenuOpen(
-                true,
-              )
-            }
+            onClick={() => setMenuOpen(true)}
             aria-label="Open navigation"
           >
             ☰
           </button>
           <div>
             <span className="topbar__context">
-              {active?.label ??
-                "Slipway"}
+              {active?.label ?? "Slipway"}
             </span>
             <span className="topbar__date">
-              {new Date().toLocaleDateString(
-                "en-US",
-                {
-                  weekday:
-                    "long",
-                  month:
-                    "long",
-                  day: "numeric",
-                },
-              )}
+              {new Date().toLocaleDateString("en-US", {
+                weekday: "long",
+                month: "long",
+                day: "numeric",
+              })}
             </span>
           </div>
           <div className="topbar__right">
-            <span className="demo-pill">
-              Fictional
-              demo data
-            </span>
-            <div className="avatar avatar--small">
-              HO
-            </div>
+            <span className="demo-pill">Fictional demo data</span>
+            <div className="avatar avatar--small">HO</div>
           </div>
         </header>
         {error && (
-          <div
-            className="global-error"
-            role="alert"
-          >
+          <div className="global-error" role="alert">
             {error}
-            <button
-              onClick={
-                clearError
-              }
-            >
-              Dismiss
-            </button>
+            <button onClick={clearError}>Dismiss</button>
           </div>
         )}
         <main id="main">
           <Routes>
-            <Route
-              path="/"
-              element={
-                <DashboardPage />
-              }
-            />
-            <Route
-              path="/slips"
-              element={
-                <SlipsPage />
-              }
-            />
-            <Route
-              path="/customers"
-              element={
-                <CustomersPage />
-              }
-            />
-            <Route
-              path="/reservations"
-              element={
-                <ReservationsPage />
-              }
-            />
-            <Route
-              path="/waitlist"
-              element={
-                <WaitlistPage />
-              }
-            />
-            <Route
-              path="/operations"
-              element={
-                <AdvancedOperationsPage />
-              }
-            />
-            <Route
-              path="/service"
-              element={
-                <ServicePage />
-              }
-            />
-            <Route
-              path="/fuel"
-              element={
-                <FuelPage />
-              }
-            />
-            <Route
-              path="/billing"
-              element={
-                <BillingPage />
-              }
-            />
-            <Route
-              path="/reports"
-              element={
-                <ReportsPage />
-              }
-            />
-            <Route
-              path="/settings"
-              element={
-                <SettingsPage />
-              }
-            />
-            <Route
-              path="/help"
-              element={
-                <HelpPage />
-              }
-            />
-            <Route
-              path="*"
-              element={
-                <Navigate
-                  to="/"
-                  replace
-                />
-              }
-            />
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/slips" element={<SlipsPage />} />
+            <Route path="/customers" element={<CustomersPage />} />
+            <Route path="/reservations" element={<ReservationsPage />} />
+            <Route path="/waitlist" element={<WaitlistPage />} />
+            <Route path="/operations" element={<AdvancedOperationsPage />} />
+            <Route path="/yard-utilities" element={<YardUtilityPage />} />
+            <Route path="/dock-readiness" element={<DockReadinessPage />} />
+            <Route path="/guest-portal" element={<GuestPortalPage />} />
+            <Route path="/service" element={<ServicePage />} />
+            <Route path="/fuel" element={<FuelPage />} />
+            <Route path="/billing" element={<BillingPage />} />
+            <Route path="/reports" element={<ReportsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/compliance" element={<ComplianceInsurancePage />} />
+            <Route path="/team-purchasing" element={<StaffPurchasingPage />} />
+            <Route path="/help" element={<HelpPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
         <footer className="app-footer">
-          <span>
-            {
-              data
-                .settings
-                .marinaName
-            }
-          </span>
-          <span>
-            Slipway v1.0
-            · local-first
-            demo
-          </span>
+          <span>{data.settings.marinaName}</span>
+          <span>Slipway v1.0 · local-first demo</span>
         </footer>
       </div>
     </div>

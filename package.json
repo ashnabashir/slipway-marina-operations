@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "preview": "vite preview",
     "loc": "node scripts/count-loc.mjs",
+    "loc:gate": "node scripts/count-loc.mjs --check",
     "scan": "node scripts/scan-repository.mjs",
     "verify": "node scripts/verify-repository.mjs",
     "package": "node scripts/package-submission.mjs"
