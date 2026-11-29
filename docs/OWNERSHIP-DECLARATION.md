@@ -23,17 +23,17 @@ I confirm that I reviewed the final git history and archive contents, and that b
 
 List tools, documentation, starter templates, and material assistance:
 
-____________________________________________________________________
+---
 
-____________________________________________________________________
+---
 
 ## Exceptions or reused code
 
 Describe any code not authored specifically for this project, including its license:
 
-____________________________________________________________________
+---
 
-____________________________________________________________________
+---
 
 ## Signature
 

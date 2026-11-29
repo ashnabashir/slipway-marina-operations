@@ -1,10 +1,14 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
-import Shell from './Shell'
-import { StoreProvider } from './store'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import Shell from "./Shell";
+import { StoreProvider } from "./store";
 
-createRoot(document.getElementById('root')!).render(
+createRoot(
+  document.getElementById(
+    "root",
+  )!,
+).render(
   <StrictMode>
     <BrowserRouter>
       <StoreProvider>
@@ -12,4 +16,4 @@ createRoot(document.getElementById('root')!).render(
       </StoreProvider>
     </BrowserRouter>
   </StrictMode>,
-)
+);
