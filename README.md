@@ -19,7 +19,7 @@ npm run verify
 npm run package
 ```
 
-Packaging creates `artifacts/slipway-submission.zip`, including `.git` while excluding dependencies, build output, coverage, and prior artifacts.
+Packaging creates `../slipway-submission.zip`, including `.git` while excluding dependencies, build output, coverage, prior artifacts, and editor workspace metadata.
 
 ## Feature summary
 

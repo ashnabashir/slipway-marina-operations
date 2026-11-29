@@ -6,7 +6,7 @@ import {
   stat,
 } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 
 const root = new URL(
   "..",
@@ -15,15 +15,8 @@ const root = new URL(
   /^\/([A-Z]:)/,
   "$1",
 );
-const outputDirectory =
-  join(
-    root,
-    "artifacts",
-  );
-const outputPath = join(
-  outputDirectory,
-  "slipway-submission.zip",
-);
+const outputDirectory = join(root, "artifacts");
+const outputPath = join(root, "..", "slipway-submission.zip");
 const stagingRoot = join(
   outputDirectory,
   ".staging",
@@ -37,6 +30,11 @@ const ignored = new Set([
   "dist",
   "coverage",
   "artifacts",
+]);
+const workspaceOnlyDirectories = new Set([
+  ".vscode",
+  ".cursor",
+  ".codex",
 ]);
 await rm(stagingRoot, {
   recursive: true,
@@ -71,10 +69,15 @@ for (const entry of await readdir(
     ),
     {
       recursive: true,
-      filter: (source) =>
-        !source.endsWith(
-          ".keep",
-        ),
+      filter: (source) => {
+        const segments = relative(root, source).split(/[\\/]/);
+        return (
+          !source.endsWith(".keep") &&
+          !segments.some((segment) =>
+            workspaceOnlyDirectories.has(segment),
+          )
+        );
+      },
     },
   );
 }
@@ -86,11 +89,15 @@ if (
   "win32"
 ) {
   execFileSync(
-    "powershell",
+    "tar.exe",
     [
-      "-NoProfile",
-      "-Command",
-      `Compress-Archive -LiteralPath '${stagingPath.replaceAll("'", "''")}' -DestinationPath '${outputPath.replaceAll("'", "''")}' -CompressionLevel Optimal -Force`,
+      "-a",
+      "-c",
+      "-f",
+      outputPath,
+      "-C",
+      stagingRoot,
+      "slipway",
     ],
     { stdio: "inherit" },
   );
